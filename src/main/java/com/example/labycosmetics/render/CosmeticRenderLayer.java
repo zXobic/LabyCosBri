@@ -241,7 +241,12 @@ public class CosmeticRenderLayer extends RenderLayer<AvatarRenderState, PlayerMo
                 });
 
         if (cls.hasGlow()) {
-            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucentEmissive(texture),
+            // Glow ueber entityTranslucent statt entityTranslucentEmissive: der emissive
+            // Typ schreibt keine Tiefe (gedacht fuer Overlays). Spaeter gezeichnete
+            // durchscheinende Geometrie - Wasseroberflaeche, Slime-Huelle, Spinnenaugen -
+            // malte dann ueber die Flügel. Das Leuchten kommt von FULL_BRIGHT in
+            // renderGlow und der flachen Normale nach oben, nicht vom RenderType.
+            collector.submitCustomGeometry(poseStack, RenderTypes.entityTranslucent(texture),
                     (pose, consumer) -> {
                         BedrockAnimator.apply(built.root(), finalClip, finalClipTime, built.bonesByName());
                         CosmeticColorRenderer.renderGlow(stackOf(pose), consumer, built, cls, colors);
